@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -13,325 +14,233 @@
     <link rel="stylesheet" href="css/style.css">
 
 </head>
+
 <body>
-    
-<!-- header section starts  -->
 
-<header class="header">
+    <!-- header section starts  -->
 
-    <a href="home.html" class="logo-1"> <img src="./image/logo.png" alt="agrimart">  </a>
+    <header class="header">
 
-    <nav class="navbar">
-        <a href="home.html">home</a>
-        <a href="shop.html">shop</a>
-        <a href="about.html">about</a>
-        <a href="contact.html">contact</a>
-    </nav>
+        <a href="home.html" class="logo-1"> <img src="./image/logo.png" alt="agrimart"> </a>
 
-    <div class="icons">
-        <div id="menu-btn" class="fas fa-bars"></div>
-        <div id="search-btn" class="fas fa-search"></div>
-        <div id="cart-btn" class="fas fa-shopping-cart"></div>
-        <div id="login-btn" class="fas fa-user"></div>
-    </div>
+        <nav class="navbar">
+            <a href="home.html">home</a>
+            <a href="shop.html">shop</a>
+            <a href="about.html">about</a>
+            <a href="contact.html">contact</a>
+        </nav>
 
-    <form action="" class="search-form">
-        <input type="search" placeholder="search here..." id="search-box">
-        <label for="search-box" class="fas fa-search"></label>
-    </form>
+        <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="cart-btn" class="fas fa-shopping-cart"></div>
+            <div id="login-btn" class="fas fa-user"></div>
+        </div>
 
-    <div class="shopping-cart">
-        <div class="box">
-            <i class="fas fa-times"></i>
-            <img src="image/cart-1.jpg" alt="">
-            <div class="content">
-                <h3>organic food</h3>
-                <span class="quantity">1</span>
-                <span class="multiply">x</span>
-                <span class="price">Rs.250</span>
+        <form action="" class="search-form">
+            <input type="search" placeholder="search here..." id="search-box">
+            <label for="search-box" class="fas fa-search"></label>
+        </form>
+
+        <div class="shopping-cart">
+            <div id="cart-items-container"></div>
+            <h3 class="total"> total : <span id="cart-total">Rs.0</span> </h3>
+            <a href="#" class="btn">checkout cart</a>
+        </div>
+
+        <form action="" class="login-form">
+            <h3>login form</h3>
+            <input type="email" placeholder="enter your email" class="box">
+            <input type="password" placeholder="enter your password" class="box">
+            <div class="remember">
+                <input type="checkbox" name="" id="remember-me">
+                <label for="remember-me">remember me</label>
             </div>
-        </div>
-        <div class="box">
-            <i class="fas fa-times"></i>
-            <img src="image/cart-2.jpg" alt="">
-            <div class="content">
-                <h3>organic food</h3>
-                <span class="quantity">1</span>
-                <span class="multiply">x</span>
-                <span class="price">Rs.250</span>
+            <input type="submit" value="login now" class="btn">
+            <p>forget password? <a href="#">click here</a></p>
+            <p>don't have an account? <a href="#">create one</a></p>
+        </form>
+
+    </header>
+
+    <!-- header section ends -->
+
+    <section class="home">
+
+        <div class="slides-container">
+
+            <div class="slide active">
+                <div class="content">
+                    <span>fresh and organic</span>
+                    <h3>upto 10% off</h3>
+                    <a href="#" class="btn">shop now</a>
+                </div>
+                <div class="image">
+                    <img src="image/home-img-1.png" alt="">
+                </div>
             </div>
-        </div>
-        <div class="box">
-            <i class="fas fa-times"></i>
-            <img src="image/cart-3.jpg" alt="">
-            <div class="content">
-                <h3>organic food</h3>
-                <span class="quantity">1</span>
-                <span class="multiply">x</span>
-                <span class="price">Rs.250</span>
+            <div class="slide">
+                <div class="content">
+                    <span>fresh and organic</span>
+                    <h3>upto 10% off</h3>
+                    <a href="#" class="btn">shop now</a>
+                </div>
+                <div class="image">
+                    <img src="image/home-img-2.png" alt="">
+                </div>
             </div>
+            <div class="slide">
+                <div class="content">
+                    <span>fresh and organic</span>
+                    <h3>upto 10% off</h3>
+                    <a href="#" class="btn">shop now</a>
+                </div>
+                <div class="image">
+                    <img src="image/home-img-4.png" alt="">
+                </div>
+            </div>
+
         </div>
-        <h3 class="total"> total : <span>Rs.750</span> </h3>
-        <a href="#" class="btn">checkout cart</a>
-    </div>
 
-    <form action="" class="login-form">
-        <h3>login form</h3>
-        <input type="email" placeholder="enter your email" class="box">
-        <input type="password" placeholder="enter your password" class="box">
-        <div class="remember">
-            <input type="checkbox" name="" id="remember-me">
-            <label for="remember-me">remember me</label>
-        </div>
-        <input type="submit" value="login now" class="btn">
-        <p>forget password? <a href="#">click here</a></p>
-        <p>don't have an account? <a href="#">create one</a></p>
-    </form>
+        <div id="next-slide" class="fas fa-angle-right" onclick="next()"></div>
+        <div id="prev-slide" class="fas fa-angle-left" onclick="next()"></div>
 
-</header>
+    </section>
 
-<!-- header section ends -->
+    <section class="banner-container">
 
-<section class="home">
-
-    <div class="slides-container">
-
-        <div class="slide active">
+        <div class="banner">
+            <img src="image/banner-1.jpg" alt="">
             <div class="content">
-                <span>fresh and organic</span>
+                <span>limited sales</span>
                 <h3>upto 10% off</h3>
                 <a href="#" class="btn">shop now</a>
             </div>
-            <div class="image">
-                <img src="image/home-img-1.png" alt="">
-            </div>
         </div>
-        <div class="slide">
+
+        <div class="banner">
+            <img src="image/banner-2.jpg" alt="">
             <div class="content">
-                <span>fresh and organic</span>
+                <span>limited sales</span>
                 <h3>upto 10% off</h3>
                 <a href="#" class="btn">shop now</a>
             </div>
-            <div class="image">
-                <img src="image/home-img-2.png" alt="">
-            </div>
         </div>
-        <div class="slide">
+
+        <div class="banner">
+            <img src="image/banner-3.jpg" alt="">
             <div class="content">
-                <span>fresh and organic</span>
+                <span>limited sales</span>
                 <h3>upto 10% off</h3>
                 <a href="#" class="btn">shop now</a>
             </div>
-            <div class="image">
-                <img src="image/home-img-4.png" alt="">
-            </div>
         </div>
 
-        
+    </section>
 
-    </div>
+    <!-- product section-->
+    <section class="products">
 
-    <div id="next-slide" class="fas fa-angle-right" onclick="next()"></div>
-    <div id="prev-slide" class="fas fa-angle-left" onclick="next()"></div>
+        <h1 class="title"> our <span>products</span> <a href="shop.html">view all >></a> </h1>
 
-</section>
+        <div class="box-container">
 
-<section class="banner-container">
-
-    <div class="banner">
-        <img src="image/banner-1.jpg" alt="">
-        <div class="content">
-            <span>limited sales</span>
-            <h3>upto 10% off</h3>
-            <a href="#" class="btn">shop now</a>
-        </div>
-    </div>
-
-    <div class="banner">
-        <img src="image/banner-2.jpg" alt="">
-        <div class="content">
-            <span>limited sales</span>
-            <h3>upto 10% off</h3>
-            <a href="#" class="btn">shop now</a>
-        </div>
-    </div>
-
-    <div class="banner">
-        <img src="image/banner-3.jpg" alt="">
-        <div class="content">
-            <span>limited sales</span>
-            <h3>upto 10% off</h3>
-            <a href="#" class="btn">shop now</a>
-        </div>
-    </div>
-
-</section>
-
-<!-- product section-->
-<section class="products">
-
-    <h1 class="title"> our <span>products</span> <a href="shop.html">view all >></a> </h1>
-
-    <div class="box-container">
-
-        <div class="box">
-            <div class="icons">
-                <a href="#" class="fas fa-shopping-cart"></a>
-                <a href="#" class="fas fa-heart"></a>
-                <a href="#" class="fas fa-eye"></a>
-            </div>
-            <div class="image">
-                <img src="image/product-1.jpg" alt="">
-            </div>
-            <div class="content">
-                <h3>organic food</h3>
-                <div class="price">Rs.250</div>
-                <div class="stars">
-                    <!-- <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="far fa-star"></i> -->
+            <div class="box">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart" onclick="addToCart(1); return false;"></a>
+                    <a href="#" class="fas fa-heart"></a>
+                    <a href="sproduct.html?id=1" class="fas fa-eye"></a>
+                </div>
+                <div class="image">
+                    <a href="sproduct.html?id=1"><img src="image/product-1.jpg" alt=""></a>
+                </div>
+                <div class="content">
+                    <h3>Fresh Orange</h3>
+                    <div class="price">Rs.250</div>
                 </div>
             </div>
-        </div>
 
-        <div class="box">
-            <div class="icons">
-                <a href="#" class="fas fa-shopping-cart"></a>
-                <a href="#" class="fas fa-heart"></a>
-                <a href="#" class="fas fa-eye"></a>
-            </div>
-            <div class="image">
-                <img src="image/product-2.jpg" alt="">
-            </div>
-            <div class="content">
-                <h3>organic food</h3>
-                <div class="price">Rs.250</div>
-                <div class="stars">
-                    <!-- <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="far fa-star"></i> -->
+            <div class="box">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart" onclick="addToCart(2); return false;"></a>
+                    <a href="#" class="fas fa-heart"></a>
+                    <a href="sproduct.html?id=2" class="fas fa-eye"></a>
+                </div>
+                <div class="image">
+                    <a href="sproduct.html?id=2"><img src="image/product-2.jpg" alt=""></a>
+                </div>
+                <div class="content">
+                    <h3>Fresh Onion</h3>
+                    <div class="price">Rs.250</div>
                 </div>
             </div>
-        </div>
-        <div class="box">
-            <div class="icons">
-                <a href="#" class="fas fa-shopping-cart"></a>
-                <a href="#" class="fas fa-heart"></a>
-                <a href="#" class="fas fa-eye"></a>
-            </div>
-            <div class="image">
-                <img src="image/product-2.jpg" alt="">
-            </div>
-            <div class="content">
-                <h3>organic food</h3>
-                <div class="price">Rs.250</div>
-                <div class="stars">
-                    <!-- <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="far fa-star"></i> -->
+
+            <div class="box">
+                <div class="icons">
+                    <a href="#" class="fas fa-shopping-cart" onclick="addToCart(3); return false;"></a>
+                    <a href="#" class="fas fa-heart"></a>
+                    <a href="sproduct.html?id=3" class="fas fa-eye"></a>
                 </div>
-            </div>
-        </div>
-        
-
-        <!-- <div class="box">
-            <div class="icons">
-                <a href="#" class="fas fa-shopping-cart"></a>
-                <a href="#" class="fas fa-heart"></a>
-                <a href="#" class="fas fa-eye"></a>
-            </div>
-            <div class="image">
-                <img src="image/product-3.jpg" alt="">
-            </div>
-            <div class="content">
-                <h3>organic food</h3>
-                <div class="price">Rs.250</div>
-                <div class="stars">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="far fa-star"></i>
+                <div class="image">
+                    <a href="sproduct.html?id=3"><img src="image/product-3.jpg" alt=""></a>
                 </div>
+                <div class="content">
+                    <h3>Fresh Meat</h3>
+                    <div class="price">Rs.250</div>
             </div>
-        </div> -->
-    </div>
 
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- footer section starts  -->
-
-<section class="footer">
-
-    <div class="box-container">
-
-        <div class="box">
-            <h3>quick links</h3>
-            <a href="home.html"> <i class="fas fa-arrow-right"></i> home</a>
-            <a href="shop.html"> <i class="fas fa-arrow-right"></i> shop</a>
-            <a href="about.html"> <i class="fas fa-arrow-right"></i> about</a>
-            <a href="contact.html"> <i class="fas fa-arrow-right"></i> contact</a>
         </div>
 
-        <div class="box">
-            <h3>extra links</h3>
-            <a href="#"> <i class="fas fa-arrow-right"></i> my order </a>
-            <a href="#"> <i class="fas fa-arrow-right"></i> my account </a>
-            <a href="#"> <i class="fas fa-arrow-right"></i> terms or use </a>
+    </section>
+
+    <!-- footer section starts  -->
+
+    <section class="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="home.html"> <i class="fas fa-arrow-right"></i> home</a>
+                <a href="shop.html"> <i class="fas fa-arrow-right"></i> shop</a>
+                <a href="about.html"> <i class="fas fa-arrow-right"></i> about</a>
+                <a href="contact.html"> <i class="fas fa-arrow-right"></i> contact</a>
+            </div>
+
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my order </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my account </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> terms or use </a>
+            </div>
+
+            <div class="box">
+                <h3>Follow Us</h3>
+                <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
+                <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
+                <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
+            </div>
+
+            <div class="box">
+                <h3>newsletter</h3>
+                <p>subscribe for latest updates</p>
+                <form action="">
+                    <input type="email" placeholder="enter your email">
+                    <input type="submit" value="subscribe" class="btn">
+                </form>
+            </div>
+
         </div>
 
-        <div class="box">
-            <h3>Follow Us</h3>
-            <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
-            <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
-            <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
-        </div>
+    </section>
 
-        <div class="box">
-            <h3>newsletter</h3>
-            <p>subscribe for latest updates</p>
-            <form action="">
-                <input type="email" placeholder="enter your email">
-                <input type="submit" value="subscribe" class="btn">
-            </form>
-        </div>
+    <section class="credit">© copyright of <a href="home.html">Agrimart </a> | all rights reserved!</section>
 
-    </div>
+    <!-- footer section ends -->
 
-</section>
-
-<section class="credit">© copyright of <a href="home.html">Agrimart </a> | all rights reserved!</section>
-
-<!-- footer section ends -->
-
-
-
-<!-- custom css file link  -->
-<script src="js/script.js"></script>
+    <!-- custom css file link  -->
+    <script src="js/script.js"></script>
 
 </body>
+
 </html>

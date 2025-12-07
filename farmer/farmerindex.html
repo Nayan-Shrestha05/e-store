@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard - Agrimart</title>
+
+    <!-- font awesome cdn link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        /* Dashboard Specific Styles */
+        .dashboard-container {
+            display: flex;
+            min-height: 80vh;
+            padding-top: 8.5rem;
+            /* Offset for fixed header */
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            background: #f3f3f3;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar h2 {
+            font-size: 2rem;
+            color: #bac34e;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar button {
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 1rem;
+            font-size: 1.6rem;
+            color: #666;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .sidebar button:hover,
+        .sidebar button.active {
+            background: #bac34e;
+            color: #fff;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 2rem;
+            background: #fff;
+        }
+
+        .section-content {
+            display: none;
+            animation: fadeIn 0.3s linear;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            color: #222;
+        }
+
+        .stat-card p {
+            font-size: 1.6rem;
+            color: #666;
+        }
+
+        /* Forms */
+        .admin-form {
+            max-width: 60rem;
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 0.5rem;
+        }
+
+        .admin-form .box {
+            width: 100%;
+            margin: 1rem 0;
+            padding: 1rem;
+            border: 0.1rem solid rgba(0, 0, 0, 0.1);
+            font-size: 1.6rem;
+            color: #222;
+            border-radius: 0.5rem;
+        }
+
+        /* Products Grid */
+        .product-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            border: 0.1rem solid rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 0.5rem;
+        }
+
+        .product-card img {
+            height: 10rem;
+            width: 100%;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.8rem;
+            color: #222;
+        }
+
+        .product-card .price {
+            font-size: 1.6rem;
+            color: #bac34e;
+            margin: 0.5rem 0;
+        }
+
+        /* Orders Table */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.6rem;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 0.1rem solid rgba(0, 0, 0, 0.1);
+        }
+
+        .orders-table th {
+            background: #f3f3f3;
+            color: #222;
+        }
+
+        .orders-table td {
+            color: #666;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .status-pending {
+            background: #f39c12;
+        }
+
+        .status-completed {
+            background: #2ecc71;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- header section starts  -->
+    <header class="header">
+        <a href="../../home.html" class="logo-1"> <img src="../../image/logo.png" alt="agrimart"> </a>
+
+        <nav class="navbar">
+            <a href="../../home.html">home</a>
+            <a href="../../shop.html">shop</a>
+            <a href="../../about.html">about</a>
+            <a href="../../contact.html">contact</a>
+        </nav>
+
+        <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="cart-btn" class="fas fa-shopping-cart"></div>
+            <div id="login-btn" class="fas fa-user"></div>
+        </div>
+
+        <form action="" class="search-form">
+            <input type="search" placeholder="search here..." id="search-box">
+            <label for="search-box" class="fas fa-search"></label>
+        </form>
+
+        <div class="shopping-cart">
+            <div id="cart-items-container"></div>
+            <h3 class="total"> total : <span id="cart-total">Rs.0</span> </h3>
+            <a href="#" class="btn">checkout cart</a>
+        </div>
+
+        <form action="" class="login-form">
+            <h3>login form</h3>
+            <input type="email" placeholder="enter your email" class="box">
+            <input type="password" placeholder="enter your password" class="box">
+            <div class="remember">
+                <input type="checkbox" name="" id="remember-me">
+                <label for="remember-me">remember me</label>
+            </div>
+            <input type="submit" value="login now" class="btn">
+            <p>forget password? <a href="#">click here</a></p>
+            <p>don't have an account? <a href="#">create one</a></p>
+        </form>
+    </header>
+    <!-- header section ends -->
+
+    <!-- dashboard section starts -->
+    <section class="dashboard-container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Farmer Panel</h2>
+            <button class="active" onclick="showSection('sales')"><i class="fas fa-chart-line"></i> Sales
+                Analysis</button>
+            <button onclick="showSection('products')"><i class="fas fa-box"></i> My Products</button>
+            <button onclick="showSection('add-product')"><i class="fas fa-plus-circle"></i> Add Product</button>
+            <button onclick="showSection('orders')"><i class="fas fa-clipboard-list"></i> Recent Orders</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+
+            <!-- Sales Section -->
+            <div id="sales" class="section-content active">
+                <h1 class="title">Sales <span>Analytics</span></h1>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Rs.15,000</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>45</h3>
+                        <p>Total Orders</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Products Sold</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="section-content">
+                <h1 class="title">My <span>Products</span></h1>
+                <div class="product-list-grid">
+                    <div class="product-card">
+                        <img src="../../image/product-1.jpg" alt="">
+                        <h3>Fresh Orange</h3>
+                        <div class="price">Rs.250 / Kg</div>
+                        <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.4rem;">Edit</a>
+                        <a href="#" class="btn"
+                            style="background: #e74c3c; padding: 0.5rem 1rem; font-size: 1.4rem;">Delete</a>
+                    </div>
+                    <div class="product-card">
+                        <img src="../../image/product-2.jpg" alt="">
+                        <h3>Fresh Onion</h3>
+                        <div class="price">Rs.120 / Kg</div>
+                        <a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.4rem;">Edit</a>
+                        <a href="#" class="btn"
+                            style="background: #e74c3c; padding: 0.5rem 1rem; font-size: 1.4rem;">Delete</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product Section -->
+            <div id="add-product" class="section-content">
+                <h1 class="title">Add New <span>Product</span></h1>
+                <form action="" class="admin-form">
+                    <h3>Product Details</h3>
+                    <input type="text" placeholder="Product Name" class="box">
+                    <input type="number" placeholder="Price" class="box" min="0">
+                    <select class="box">
+                        <option value="kg">Kg</option>
+                        <option value="dozen">Dozen</option>
+                    </select>
+                    <select class="box">
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                    </select>
+                    <input type="file" class="box">
+                    <textarea placeholder="Product Description" class="box"
+                        style="height: 100px; resize: none;"></textarea>
+                    <input type="submit" value="Add Product" class="btn">
+                </form>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="section-content">
+                <h1 class="title">Recent <span>Orders</span></h1>
+                <div style="overflow-x: auto;">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001</td>
+                                <td>John Doe</td>
+                                <td>Fresh Orange (2kg)</td>
+                                <td>Rs.500</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td><a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.2rem;">View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-002</td>
+                                <td>Jane Smith</td>
+                                <td>Fresh Onion (5kg)</td>
+                                <td>Rs.600</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td><a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.2rem;">View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- dashboard section ends -->
+
+    <!-- footer section starts  -->
+    <section class="footer">
+
+        <div class="box-container">
+
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="../../home.html"> <i class="fas fa-arrow-right"></i> home</a>
+                <a href="../../shop.html"> <i class="fas fa-arrow-right"></i> shop</a>
+                <a href="../../about.html"> <i class="fas fa-arrow-right"></i> about</a>
+                <a href="../../contact.html"> <i class="fas fa-arrow-right"></i> contact</a>
+            </div>
+
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my order </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my account </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> terms or use </a>
+            </div>
+
+            <div class="box">
+                <h3>Follow Us</h3>
+                <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
+                <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
+                <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
+            </div>
+
+            <div class="box">
+                <h3>newsletter</h3>
+                <p>subscribe for latest updates</p>
+                <form action="">
+                    <input type="email" placeholder="enter your email">
+                    <input type="submit" value="subscribe" class="btn">
+                </form>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="credit">© copyright of <a href="../../home.html">Agrimart </a> | all rights reserved!</section>
+    <!-- footer section ends -->
+
+    <!-- Custom Script for Dashboard Tabs -->
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(sectionId)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
+
+    <!-- global script -->
+    <script src="../../js/script.js"></script>
+
+</body>
+
+</html>
