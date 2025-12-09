@@ -141,6 +141,24 @@ section {
   color: #bac34e;
 }
 
+.header .icons div#cart-btn {
+  position: relative;
+}
+
+.header .icons div#cart-btn span {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  height: 2rem;
+  width: 2rem;
+  line-height: 2rem;
+  font-size: 1.2rem;
+  background: #bac34e;
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+}
+
 /* Search Form */
 .header .search-form {
   position: absolute;
@@ -216,6 +234,34 @@ section {
 
 .header .shopping-cart .box .fa-times:hover {
   color: #bac34e;
+}
+
+/* Toast Notification */
+.toast-notification {
+  position: fixed;
+  top: 10rem;
+  right: -100%;
+  background: #fff;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  border-left: 0.5rem solid #bac34e;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: 0.4s linear;
+  z-index: 10000;
+  font-size: 1.6rem;
+  color: #666;
+}
+
+.toast-notification.active {
+  right: 2rem;
+}
+
+.toast-notification i {
+  color: #bac34e;
+  font-size: 2.5rem;
 }
 
 .header .shopping-cart .box img {
@@ -762,7 +808,9 @@ section {
   text-align: center;
   background: #bac34e;
   color: #fff;
-  font-size: 2rem;
+  font-size: 1.2rem;
+  padding: 1rem;
+  /* Add to reduce the heightof the background bar */
 }
 
 

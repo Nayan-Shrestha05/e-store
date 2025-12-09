@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Agrimart</title>
+
+    <!-- font awesome cdn link  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <!-- custom css file link  -->
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        /* Dashboard Specific Styles */
+        .dashboard-container {
+            display: flex;
+            min-height: 80vh;
+            padding-top: 8.5rem;
+            /* Offset for fixed header */
+        }
+
+        .sidebar {
+            flex: 0 0 250px;
+            background: #f3f3f3;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar h2 {
+            font-size: 2rem;
+            color: #bac34e;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar button {
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 1rem;
+            font-size: 1.6rem;
+            color: #666;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: 0.2s;
+        }
+
+        .sidebar button:hover,
+        .sidebar button.active {
+            background: #bac34e;
+            color: #fff;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 2rem;
+            background: #fff;
+        }
+
+        .section-content {
+            display: none;
+            animation: fadeIn 0.3s linear;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 3rem;
+            color: #222;
+        }
+
+        .stat-card p {
+            font-size: 1.6rem;
+            color: #666;
+        }
+
+        /* Tables generic */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1.6rem;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 0.1rem solid rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-table th {
+            background: #f3f3f3;
+            color: #222;
+        }
+
+        .admin-table td {
+            color: #666;
+        }
+
+        .admin-table img {
+            height: 5rem;
+            width: 5rem;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .status-pending {
+            background: #f39c12;
+        }
+
+        .status-approved {
+            background: #2ecc71;
+        }
+
+        .status-rejected {
+            background: #e74c3c;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- header section starts  -->
+    <header class="header">
+        <a href="../../home.html" class="logo-1"> <img src="../../image/logo.png" alt="agrimart"> </a>
+
+        <nav class="navbar">
+            <a href="../../home.html">home</a>
+            <a href="../../shop.html">shop</a>
+            <a href="../../about.html">about</a>
+            <a href="../../contact.html">contact</a>
+        </nav>
+
+        <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="cart-btn" class="fas fa-shopping-cart"><span>0</span></div>
+            <div id="login-btn" class="fas fa-user"></div>
+        </div>
+
+        <form action="" class="search-form">
+            <input type="search" placeholder="search here..." id="search-box">
+            <label for="search-box" class="fas fa-search"></label>
+        </form>
+
+        <div class="shopping-cart">
+            <div id="cart-items-container"></div>
+            <h3 class="total"> total : <span id="cart-total">Rs.0</span> </h3>
+            <a href="#" class="btn">checkout cart</a>
+        </div>
+
+        <form action="" class="login-form">
+            <h3>login form</h3>
+            <input type="email" placeholder="enter your email" class="box">
+            <input type="password" placeholder="enter your password" class="box">
+            <div class="remember">
+                <input type="checkbox" name="" id="remember-me">
+                <label for="remember-me">remember me</label>
+            </div>
+            <input type="submit" value="login now" class="btn">
+            <p>forget password? <a href="#">click here</a></p>
+            <p>don't have an account? <a href="#">create one</a></p>
+        </form>
+    </header>
+    <!-- header section ends -->
+
+    <!-- dashboard section starts -->
+    <section class="dashboard-container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2>Admin Panel</h2>
+            <button class="active" onclick="showSection('overview')"><i class="fas fa-tachometer-alt"></i>
+                Overview</button>
+            <button onclick="showSection('regulation')"><i class="fas fa-check-circle"></i> Product Regulation</button>
+            <button onclick="showSection('orders')"><i class="fas fa-clipboard-list"></i> All Orders</button>
+            <button><i class="fas fa-users"></i> Users</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+
+            <!-- Overview Section -->
+            <div id="overview" class="section-content active">
+                <h1 class="title">Dashboard <span>Overview</span></h1>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>150</h3>
+                        <p>Total Products</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>12</h3>
+                        <p>Pending Review</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>85</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Regulation Section -->
+            <div id="regulation" class="section-content">
+                <h1 class="title">Product <span>Regulation</span></h1>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Farmer</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="../../image/product-1.jpg" alt=""></td>
+                                <td>Fresh Orange</td>
+                                <td>Ram Kumar</td>
+                                <td>Rs.250 / Kg</td>
+                                <td>Fruits</td>
+                                <td><span class="status-badge status-pending" id="status-1">Pending</span></td>
+                                <td>
+                                    <button class="btn"
+                                        style="padding: 0.5rem 1rem; font-size: 1.2rem; background: #2ecc71;"
+                                        onclick="updateStatus('1', 'approved')"><i class="fas fa-check"></i></button>
+                                    <button class="btn"
+                                        style="padding: 0.5rem 1rem; font-size: 1.2rem; background: #e74c3c;"
+                                        onclick="updateStatus('1', 'rejected')"><i class="fas fa-times"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="../../image/product-2.jpg" alt=""></td>
+                                <td>Fresh Onion</td>
+                                <td>Sita Devi</td>
+                                <td>Rs.120 / Kg</td>
+                                <td>Vegetables</td>
+                                <td><span class="status-badge status-approved" id="status-2">Approved</span></td>
+                                <td>
+                                    <!-- Already approved -->
+                                    <button class="btn"
+                                        style="padding: 0.5rem 1rem; font-size: 1.2rem; background: #e74c3c;"
+                                        onclick="updateStatus('2', 'rejected')"><i class="fas fa-times"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img src="../../image/product-3.jpg" alt=""></td>
+                                <td>Organic Meat</td>
+                                <td>Hari Bahadur</td>
+                                <td>Rs.800 / Kg</td>
+                                <td>Meat</td>
+                                <td><span class="status-badge status-rejected" id="status-3">Rejected</span></td>
+                                <td>
+                                    <button class="btn"
+                                        style="padding: 0.5rem 1rem; font-size: 1.2rem; background: #2ecc71;"
+                                        onclick="updateStatus('3', 'approved')"><i class="fas fa-check"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="section-content">
+                <h1 class="title">All <span>Orders</span></h1>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-101</td>
+                                <td>John Doe</td>
+                                <td>Fresh Orange (2kg), Onion (1kg)</td>
+                                <td>Rs.620</td>
+                                <td>2023-10-25</td>
+                                <td><span class="status-badge status-pending">Processing</span></td>
+                                <td><a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.2rem;">View</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-100</td>
+                                <td>Jane Smith</td>
+                                <td>Fresh Milk (2L)</td>
+                                <td>Rs.200</td>
+                                <td>2023-10-24</td>
+                                <td><span class="status-badge status-approved">Delivered</span></td>
+                                <td><a href="#" class="btn" style="padding: 0.5rem 1rem; font-size: 1.2rem;">View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- dashboard section ends -->
+
+    <!-- footer section starts  -->
+    <section class="footer">
+        <div class="box-container">
+            <div class="box">
+                <h3>quick links</h3>
+                <a href="../../home.html"> <i class="fas fa-arrow-right"></i> home</a>
+                <a href="../../shop.html"> <i class="fas fa-arrow-right"></i> shop</a>
+                <a href="../../about.html"> <i class="fas fa-arrow-right"></i> about</a>
+                <a href="../../contact.html"> <i class="fas fa-arrow-right"></i> contact</a>
+            </div>
+            <div class="box">
+                <h3>extra links</h3>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my order </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> my account </a>
+                <a href="#"> <i class="fas fa-arrow-right"></i> terms or use </a>
+            </div>
+            <div class="box">
+                <h3>Follow Us</h3>
+                <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
+                <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
+                <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
+            </div>
+            <div class="box">
+                <h3>newsletter</h3>
+                <p>subscribe for latest updates</p>
+                <form action="">
+                    <input type="email" placeholder="enter your email">
+                    <input type="submit" value="subscribe" class="btn">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="credit">© copyright of <a href="../../home.html">Agrimart </a> | all rights reserved!</section>
+    <!-- footer section ends -->
+
+    <!-- Custom Script for Dashboard Tabs & Logic -->
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar button').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(sectionId)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateStatus(id, newStatus) {
+            const statusSpan = document.getElementById('status-' + id);
+            if (newStatus === 'approved') {
+                statusSpan.textContent = 'Approved';
+                statusSpan.className = 'status-badge status-approved';
+                alert('Product Approved Successfully!');
+            } else if (newStatus === 'rejected') {
+                statusSpan.textContent = 'Rejected';
+                statusSpan.className = 'status-badge status-rejected';
+                alert('Product Rejected!');
+            }
+        }
+    </script>
+
+    <!-- global script -->
+    <script src="../../js/script.js"></script>
+
+</body>
+
+</html>

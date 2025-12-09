@@ -93,12 +93,43 @@ function addToCart(productId, quantity = 1, unit = 'kg') {
         cartItems.push({ ...product, quantity: parseInt(quantity), unit: unit });
     }
     saveCart();
-    alert('Product added to cart!');
+    saveCart();
+    showToast('Product added to cart!');
+}
+
+function showToast(message) {
+    // Remove existing toast if present
+    const existingToast = document.querySelector('.toast-notification');
+    if (existingToast) existingToast.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        <div class="content">
+            <span>${message}</span>
+        </div>
+    `;
+    document.body.appendChild(toast);
+
+    // Trigger reflow to enable transition
+    setTimeout(() => {
+        toast.classList.add('active');
+    }, 100);
+
+    // Remove after 1.5 seconds
+    setTimeout(() => {
+        toast.classList.remove('active');
+        setTimeout(() => {
+            toast.remove();
+        }, 400); // Wait for transition to finish
+    }, 1500);
 }
 
 function removeFromCart(productId, unit) {
     cartItems = cartItems.filter(item => !(item.id === productId && item.unit === unit));
     saveCart();
+    showToast('Product removed from cart!');
 }
 
 function updateCartUI() {
@@ -128,6 +159,13 @@ function updateCartUI() {
     });
 
     cartTotalElement.innerText = 'Rs.' + total;
+
+    // Update Cart Badge
+    const cartBadge = document.querySelector('#cart-btn span');
+    if (cartBadge) {
+        const totalItems = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+        cartBadge.innerText = totalItems;
+    }
 }
 
 // Load Product Details on sproduct.html
@@ -141,8 +179,8 @@ function loadProductDetails() {
         if (product) {
             container.innerHTML = `
                 <div class="box-container" style="display: flex; gap: 2rem; padding: 2rem; background: #fff; border-radius: .5rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);">
-                    <div class="image" style="flex: 1;">
-                        <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: .5rem;">
+                    <div class="image" style="flex: 1; text-align: center;">
+                        <img src="${product.image}" alt="${product.name}" style="width: 70%; border-radius: .5rem;">
                     </div>
                     <div class="content" style="flex: 1;">
                         <h3 style="font-size: 2.5rem; color: #130f40;">${product.name}</h3>
