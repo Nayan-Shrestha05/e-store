@@ -198,20 +198,24 @@ section {
 }
 
 /* Shopping Cart */
+/* Shopping Cart */
 .header .shopping-cart {
   position: absolute;
   top: 115%;
   right: -105%;
   background: #fff;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-  width: 35rem;
-  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+  width: 38rem;
+  padding: 2.5rem;
+  max-height: 80vh;
+  overflow-y: auto;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .header .shopping-cart.active {
   right: 2rem;
-  transition: 0.4s linear;
 }
 
 .header .shopping-cart .box {
@@ -220,20 +224,38 @@ section {
   gap: 1.5rem;
   margin-bottom: 1.5rem;
   position: relative;
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 0.8rem;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+.header .shopping-cart .box:hover {
+  background: #f0f0f0;
 }
 
 .header .shopping-cart .box .fa-times {
   position: absolute;
   top: 50%;
-  right: 2rem;
+  right: 1.5rem;
   transform: translateY(-50%);
-  font-size: 2rem;
-  color: #666;
+  font-size: 1.8rem;
+  color: #e74c3c;
   cursor: pointer;
+  background: #fff;
+  height: 3rem;
+  width: 3rem;
+  line-height: 3rem;
+  text-align: center;
+  border-radius: 50%;
+  box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
 }
 
 .header .shopping-cart .box .fa-times:hover {
-  color: #bac34e;
+  background: #e74c3c;
+  color: #fff;
+  transform: translateY(-50%) rotate(90deg);
 }
 
 /* Toast Notification */
@@ -300,70 +322,79 @@ section {
 
 
 /* Login Form */
+/* Login Form */
 .header .login-form {
   position: absolute;
   top: 115%;
   right: -105%;
   background: #fff;
-  border-radius: 0.5rem;
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
   width: 35rem;
-  padding: 2rem;
+  padding: 2.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .header .login-form.active {
   right: 2rem;
-  transition: 0.4s linear;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .header .login-form h3 {
   color: #222;
   text-transform: uppercase;
-  font-size: 2.2rem;
+  font-size: 2.5rem;
   text-align: center;
-  margin-bottom: 0.7rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.1rem;
 }
 
 .header .login-form .box {
-  margin: 0.7rem 0;
+  margin: 1rem 0;
   border: 0.1rem solid rgba(0, 0, 0, 0.1);
-  padding: 1rem 1.2rem;
-  font-size: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  font-size: 1.6rem;
   color: #222;
   text-transform: none;
   width: 100%;
+  border-radius: 0.5rem;
+  transition: border-color 0.3s ease;
 }
 
-.header .login-form .remember {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0.7rem 0;
-}
-
-.header .login-form .remember label {
-  font-size: 1.5rem;
-  color: #666;
-  cursor: pointer;
+.header .login-form .box:focus {
+  border-color: #bac34e;
+  box-shadow: 0 0 0.5rem rgba(186, 195, 78, 0.2);
 }
 
 .header .login-form .btn {
-  margin: 1rem 0;
+  margin-top: 1.5rem;
   width: 100%;
   text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+}
+
+.header .login-form .btn:hover {
+  background: #333;
+  letter-spacing: 0.2rem;
 }
 
 .header .login-form p {
   color: #666;
-  padding-top: 0.7rem;
+  padding-top: 1.5rem;
   font-size: 1.4rem;
+  text-align: center;
 }
 
 .header .login-form p a {
   color: #bac34e;
+  font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .header .login-form p a:hover {
+  color: #222;
   text-decoration: underline;
 }
 
@@ -520,11 +551,12 @@ section {
 }
 
 /* Category Section */
+/* Category Section */
 .category .box-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: 1.5rem;
-  padding: 4rem 0;
+  padding: 2rem 0;
 }
 
 .category .box-container .box {
@@ -532,11 +564,11 @@ section {
 }
 
 .category .box-container .box img {
-  height: 15rem;
+  height: 10rem;
 }
 
 .category .box-container .box h3 {
-  font-size: 2rem;
+  font-size: 1.5rem;
   margin: 1rem 0;
   color: #666;
 }
@@ -548,15 +580,25 @@ section {
 /* Products Section */
 .products .box-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
   gap: 1.5rem;
 }
 
 .products .box-container .box {
   position: relative;
-  background: #f3f3f3;
+  background: #fff;
   text-align: center;
   overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+  border: 0.2rem solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.products .box-container .box:hover {
+  transform: translateY(-0.5rem);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.2);
+  border: 0.2rem solid #1a1b07;
 }
 
 .products .box-container .box:hover .icons {
@@ -567,23 +609,25 @@ section {
   position: absolute;
   top: -105%;
   left: 0;
-  height: 30rem;
+  height: 25rem;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(243, 243, 243, 0.8);
+  background: rgba(255, 255, 255, 0.7);
   gap: 1rem;
+  border-radius: 1rem 1rem 0 0;
 }
 
 .products .box-container .box .icons a {
   font-size: 2rem;
-  height: 5rem;
-  width: 5rem;
-  line-height: 5rem;
+  height: 4.5rem;
+  width: 4.5rem;
+  line-height: 4.5rem;
   background: #fff;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
   color: #666;
+  border-radius: 0.5rem;
 }
 
 .products .box-container .box .icons a:hover {
@@ -592,15 +636,17 @@ section {
 }
 
 .products .box-container .box .image {
-  height: 30rem;
+  height: 25rem;
   width: 100%;
   overflow: hidden;
+  border-radius: 1rem 1rem 0 0;
 }
 
 .products .box-container .box .image img {
   height: 100%;
   width: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 1rem;
 }
 
 .products .box-container .box .content {
@@ -790,13 +836,36 @@ section {
   color: #bac34e;
 }
 
-.footer .box-container .box form input[type="email"] {
+.footer .box-container .box form .email {
   width: 100%;
-  padding: 1rem 1.2rem;
-  font-size: 1.6rem;
+  padding: 0.8rem 1rem;
+  font-size: 1.5rem;
   color: #222;
   margin: 1rem 0;
   text-transform: none;
+  border: 0.1rem solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+}
+
+.footer .box-container .box form .email:focus {
+  border-color: #bac34e;
+}
+
+.footer .box-container .box form .btn {
+  margin-top: 0.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.5rem;
+  background: #bac34e;
+  color: #fff;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: auto;
+}
+
+.footer .box-container .box form .btn:hover {
+  background: #222;
+  letter-spacing: 0.1rem;
 }
 
 .footer .box-container .box .payment {
@@ -1036,4 +1105,108 @@ section {
 .quick-view-container .quick-view .details .add-to-cart-btn {
   text-align: center;
   width: 20rem;
+}
+
+/* Seller Info in Product Details */
+.seller-info {
+  font-size: 1.3rem;
+  color: #666;
+  text-align: right;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+/* Product Details Box */
+.product-detail-box {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+  max-width: 80rem;
+  /* Constrain width to make it smaller */
+  margin: 2rem auto;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.product-detail-box .image {
+  flex: 1;
+  text-align: center;
+}
+
+.product-detail-box .image img {
+  width: 80%;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.product-detail-box .content {
+  flex: 1.2;
+}
+
+.product-detail-box .content h3 {
+  font-size: 2.2rem;
+  color: #130f40;
+  margin-bottom: 0.5rem;
+}
+
+.product-detail-box .content .price {
+  font-size: 1.8rem;
+  color: #bac34e;
+  padding: 0.5rem 0;
+  font-weight: bold;
+}
+
+.product-detail-box .content p {
+  font-size: 1.4rem;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.product-detail-box .content .quantity-control {
+  margin: 1rem 0;
+}
+
+.product-detail-box .content .quantity-control span {
+  font-size: 1.4rem;
+  color: #666;
+}
+
+.product-detail-box .content .quantity-control input {
+  width: 6rem;
+  padding: 0.5rem;
+  border: 0.1rem solid rgba(0, 0, 0, 0.1);
+  font-size: 1.4rem;
+  color: #130f40;
+  border-radius: 0.5rem;
+  margin-left: 0.5rem;
+}
+
+.product-detail-box .content .quantity-control input:focus {
+  border-color: #bac34e;
+}
+
+.product-detail-box .content .btn {
+  background: linear-gradient(90deg, #bac34e 0%, #a4b036 100%);
+  color: #fff;
+  padding: 1rem 3rem;
+  font-size: 1.6rem;
+  border-radius: 5rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0.5rem 1rem rgba(186, 195, 78, 0.4);
+  border: none;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  display: inline-block;
+}
+
+.product-detail-box .content .btn:hover {
+  transform: translateY(-0.3rem);
+  box-shadow: 0 1rem 2rem rgba(186, 195, 78, 0.6);
+  background: linear-gradient(90deg, #a4b036 0%, #bac34e 100%);
 }

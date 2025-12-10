@@ -1,5 +1,31 @@
 let searchForm = document.querySelector('.search-form');
 
+// Check for Farmer Role in URL
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('role') === 'farmer') {
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        navbar.innerHTML = `
+            <a href="farmer/farmerindex.html" style="font-size: 1.7rem; color: #666; margin: 0 1rem;">farmer panel</a>
+            <a href="shop.html?role=farmer">shop</a>
+        `;
+
+        // Also update logo link to point to farmer panel
+        const logo = document.querySelector('.logo-1');
+        if (logo) logo.href = 'farmer/farmerindex.html';
+
+        // Remove search and cart icons if they exist in header
+        const icons = document.querySelector('.icons');
+        if (icons) {
+            const searchBtn = icons.querySelector('#search-btn');
+            const cartBtn = icons.querySelector('#cart-btn');
+            if (searchBtn) searchBtn.remove();
+            if (cartBtn) cartBtn.remove();
+        }
+    }
+}
+
+
 document.querySelector('#search-btn').onclick = () => {
     searchForm.classList.toggle('active');
     cart.classList.remove('active');
@@ -63,14 +89,14 @@ function prev() {
 /* --- Product Data & Cart Logic --- */
 
 const products = [
-    { id: 1, name: 'Fresh Orange', price: 250, unit: 'dozen', image: 'image/product-1.jpg', description: 'Experience the burst of citrusy goodness with our hand-picked, 100% organic Fresh Oranges. Grown without harmful pesticides, these oranges are packed with Vitamin C and essential nutrients. Perfect for juicing or a healthy snack, they bring the farm-fresh taste directly to your table.' },
-    { id: 2, name: 'Fresh Onion', price: 250, unit: 'kg', image: 'image/product-2.jpg', description: 'Our Fresh Onions are organically cultivated to ensure the best flavor and quality. Essential for every kitchen, these onions add a rich, savory taste to your dishes. Free from artificial chemicals, they are harvested at the peak of freshness to guarantee superior texture and taste.' },
-
-    { id: 4, name: 'Fresh Cabbage', price: 250, unit: 'kg', image: 'image/product-4.jpg', description: 'Enjoy the crunch and natural sweetness of our Fresh Cabbage. Grown organically, it is rich in fiber and vitamins. Ideal for salads, stir-fries, or soups, this cabbage is harvested fresh to ensure it retains its nutritional value and crisp texture.' },
-    { id: 5, name: 'Fresh Potato', price: 250, unit: 'kg', image: 'image/product-5.jpg', description: 'Our Fresh Potatoes are a staple for any pantry, grown organically in nutrient-rich soil. Versatile and delicious, they are perfect for baking, mashing, or frying. Free from synthetic fertilizers, these potatoes offer a natural, earthy flavor that complements any dish.' },
-    { id: 6, name: 'Fresh Avocado', price: 250, unit: 'kg', image: 'image/product-6.jpg', description: 'Indulge in the creamy, rich texture of our Fresh Avocados. 100% organic and packed with heart-healthy fats, they are perfect for toast, salads, or guacamole. Carefully selected for ripeness, these avocados bring a touch of luxury and health to your diet.' },
-    { id: 7, name: 'Fresh Carrot', price: 250, unit: 'kg', image: 'image/product-7.jpg', description: 'Crunch into the sweetness of our Fresh Carrots, grown organically to preserve their natural flavor and nutrients. High in beta-carotene and vitamins, they are excellent for snacking, cooking, or juicing. Farm-fresh and chemical-free, they are a healthy addition to any meal.' },
-    { id: 8, name: 'Green Lemon', price: 250, unit: 'dozen', image: 'image/product-8.jpg', description: 'Add a zesty kick to your drinks and dishes with our Green Lemons. Grown organically, these lemons are bursting with tangy flavor and Vitamin C. Perfect for garnishing, marinades, or refreshing beverages, they offer a pure, natural taste without any artificial additives.' },
+    { id: 1, name: 'Fresh Orange', price: 250, unit: 'dozen', image: 'image/product-1.jpg', seller: 'Ram Poudel', description: 'Experience the burst of citrusy goodness with our hand-picked, 100% organic Fresh Oranges. Grown without harmful pesticides, these oranges are packed with Vitamin C and essential nutrients. Perfect for juicing or a healthy snack, they bring the farm-fresh taste directly to your table.' },
+    { id: 2, name: 'Fresh Onion', price: 250, unit: 'kg', image: 'image/product-2.jpg', seller: 'Sita Devi', description: 'Our Fresh Onions are organically cultivated to ensure the best flavor and quality. Essential for every kitchen, these onions add a rich, savory taste to your dishes. Free from artificial chemicals, they are harvested at the peak of freshness to guarantee superior texture and taste.' },
+    { id: 3, name: 'Fresh Meat', price: 250, unit: 'kg', image: 'image/product-3.jpg', seller: 'Hari Bahadur', description: 'Premium quality fresh meat sourced from local farms.' },
+    { id: 4, name: 'Fresh Cabbage', price: 250, unit: 'kg', image: 'image/product-4.jpg', seller: 'Gita Sharma', description: 'Enjoy the crunch and natural sweetness of our Fresh Cabbage. Grown organically, it is rich in fiber and vitamins. Ideal for salads, stir-fries, or soups, this cabbage is harvested fresh to ensure it retains its nutritional value and crisp texture.' },
+    { id: 5, name: 'Fresh Potato', price: 250, unit: 'kg', image: 'image/product-5.jpg', seller: 'Krishna Yadav', description: 'Our Fresh Potatoes are a staple for any pantry, grown organically in nutrient-rich soil. Versatile and delicious, they are perfect for baking, mashing, or frying. Free from synthetic fertilizers, these potatoes offer a natural, earthy flavor that complements any dish.' },
+    { id: 6, name: 'Fresh Avocado', price: 250, unit: 'kg', image: 'image/product-6.jpg', seller: 'Maya Gurung', description: 'Indulge in the creamy, rich texture of our Fresh Avocados. 100% organic and packed with heart-healthy fats, they are perfect for toast, salads, or guacamole. Carefully selected for ripeness, these avocados bring a touch of luxury and health to your diet.' },
+    { id: 7, name: 'Fresh Carrot', price: 250, unit: 'kg', image: 'image/product-7.jpg', seller: 'Ramesh Thapa', description: 'Crunch into the sweetness of our Fresh Carrots, grown organically to preserve their natural flavor and nutrients. High in beta-carotene and vitamins, they are excellent for snacking, cooking, or juicing. Farm-fresh and chemical-free, they are a healthy addition to any meal.' },
+    { id: 8, name: 'Green Lemon', price: 250, unit: 'dozen', image: 'image/product-8.jpg', seller: 'Suntali Tamang', description: 'Add a zesty kick to your drinks and dishes with our Green Lemons. Grown organically, these lemons are bursting with tangy flavor and Vitamin C. Perfect for garnishing, marinades, or refreshing beverages, they offer a pure, natural taste without any artificial additives.' },
     // Add more products as needed to match your images
 ];
 
@@ -178,19 +204,20 @@ function loadProductDetails() {
         const product = products.find(p => p.id === productId);
         if (product) {
             container.innerHTML = `
-                <div class="box-container" style="display: flex; gap: 2rem; padding: 2rem; background: #fff; border-radius: .5rem; box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);">
-                    <div class="image" style="flex: 1; text-align: center;">
-                        <img src="${product.image}" alt="${product.name}" style="width: 70%; border-radius: .5rem;">
+                <div class="box-container product-detail-box">
+                    <div class="image">
+                        <img src="${product.image}" alt="${product.name}">
                     </div>
-                    <div class="content" style="flex: 1;">
-                        <h3 style="font-size: 2.5rem; color: #130f40;">${product.name}</h3>
-                        <div class="price" style="font-size: 2rem; color: #ff7800; padding: 1rem 0;">Rs.${product.price} / ${product.unit}</div>
-                        <p style="font-size: 1.5rem; color: #666; line-height: 2;">${product.description}</p>
-                        <div style="margin: 1rem 0;">
-                            <span style="font-size: 1.5rem; color: #666;">Quantity (${product.unit}): </span>
-                            <input type="number" id="product-quantity" value="1" min="1" style="width: 6rem; padding: .5rem; border: .1rem solid rgba(0,0,0,.1); font-size: 1.5rem; color: #130f40; border-radius: .5rem;">
+                    <div class="content">
+                        <h3>${product.name}</h3>
+                        <div class="price">Rs.${product.price} / ${product.unit}</div>
+                        <p>${product.description}</p>
+                        <div class="quantity-control">
+                            <span>Quantity (${product.unit}): </span>
+                            <input type="number" id="product-quantity" value="1" min="1">
                         </div>
                         <a href="#" class="btn" onclick="addToCart(${product.id}, document.getElementById('product-quantity').value, '${product.unit}'); return false;">add to cart</a>
+                        <div class="seller-info">Sold by ${product.seller || 'Agrimart'}</div>
                     </div>
                 </div>
             `;
