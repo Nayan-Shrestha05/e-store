@@ -13,6 +13,48 @@
     <!-- custom css file link  -->
     <link rel="stylesheet" href="css/style.css">
 
+    <style>
+        /* About Page Specific Styles */
+        .features .box-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 1.5rem;
+        }
+
+        .features .box-container .box {
+            padding: 3rem 2rem;
+            background: #fff;
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
+            text-align: center;
+            border-radius: 1rem;
+            border: .1rem solid rgba(0, 0, 0, .1);
+            transition: .2s linear;
+        }
+
+        .features .box-container .box:hover {
+            transform: translateY(-.5rem);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, .2);
+            border-color: #bac34e;
+        }
+
+        .features .box-container .box img {
+            height: 7rem;
+            margin-bottom: 2rem;
+        }
+
+        .features .box-container .box h3 {
+            font-size: 2.2rem;
+            color: #222;
+            padding: 1rem 0;
+        }
+
+        .features .box-container .box p {
+            font-size: 1.5rem;
+            color: #666;
+            line-height: 2;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -53,7 +95,7 @@
             <input type="email" placeholder="enter your email" class="box">
             <input type="password" placeholder="enter your password" class="box">
             <input type="submit" value="login now" class="btn">
-            <p>don't have an account? <a href="#">create one</a></p>
+            <p>don't have an account? <a href="signup.html">create one</a></p>
         </form>
 
     </header>
@@ -62,6 +104,7 @@
 
     <div class="heading">
         <h1>about us</h1>
+
     </div>
 
     <section class="about">
@@ -71,33 +114,42 @@
         </div>
 
         <div class="content">
-            <span>welcome to our shop</span>
-            <h3>fresh and organic groceries</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae vel sequi nostrum quae nobis non quaerat
-                nisi voluptatibus recusandae reprehenderit tempore eligendi, eum quibusdam perferendis dicta, incidunt
-                dolores nemo ex.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quidem cumque molestiae blanditiis deleniti
-                aspernatur, ab tempora quisquam sapiente commodi hic.</p>
+            <span>welcome to agrimart</span>
+            <h3>We Provide Fresh And Organic Products</h3>
+            <p>At AgriMart, we connect you directly with local farmers to bring the freshest, 100% organic produce to
+                your doorstep. We believe in sustainable farming, fair trade, and promoting a healthy lifestyle for our
+                community.</p>
+            <p>Our mission is to eliminate the middleman, ensuring farmers get better prices and you get better quality.
+                Experience the authentic taste of nature with us.</p>
+
         </div>
 
     </section>
-    <section class="about">
 
-        <div class="content">
+    <!-- Why Choose Us -->
+    <section class="features">
+        <h1 class="title"> why <span>choose us?</span> </h1>
 
-            <h3>fresh and organic groceries</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae vel sequi nostrum quae nobis non quaerat
-                nisi voluptatibus recusandae reprehenderit tempore eligendi, eum quibusdam perferendis dicta, incidunt
-                dolores nemo ex.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quidem cumque molestiae blanditiis deleniti
-                aspernatur, ab tempora quisquam sapiente commodi hic.</p>
+        <div class="box-container">
+            <div class="box">
+                <img src="image/cat-1.png" alt="">
+                <h3>Organic Food</h3>
+                <p>We ensure that all our vegetables and fruits are 100% organic, grown without harmful chemicals.</p>
+            </div>
+            <div class="box">
+                <img src="image/cat-2.png" alt="">
+                <h3>Fresh Delivery</h3>
+                <p>We harvest daily and deliver straight to your home, guaranteeing peak freshness in every order.</p>
+            </div>
+            <div class="box">
+                <img src="image/home-img-1.png" alt="" style="height: 7rem; object-fit:contain;">
+                <h3>Easy Payments</h3>
+                <p>Secure and flexible payment options including cash on delivery and digital wallets.</p>
+            </div>
         </div>
-
-        <div class="image">
-            <img src="image/about-img.jpg" alt="">
-        </div>
-
     </section>
+
+
 
 
 

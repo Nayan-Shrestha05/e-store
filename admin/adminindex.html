@@ -13,6 +13,9 @@
     <!-- custom css file link  -->
     <link rel="stylesheet" href="../../css/style.css">
 
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
         /* Dashboard Specific Styles */
         /* Dashboard Specific Styles */
@@ -224,30 +227,86 @@
         }
 
         /* Status Badges */
+        /* Status Badges */
         .status-badge {
-            padding: 0.6rem 1.2rem;
-            border-radius: 2rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 5rem;
+            /* Full pill shape */
             font-size: 1.3rem;
-            color: #fff;
-            font-weight: 500;
+            font-weight: 700;
             display: inline-block;
-            min-width: 8rem;
+            min-width: 10rem;
             text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
         .status-pending {
-            background: #f39c12;
-            box-shadow: 0 0.2rem 0.5rem rgba(243, 156, 18, 0.2);
+            background: #fff8e1;
+            /* Pastel Yellow/Orange */
+            color: #b7791f;
+            border: 1px solid #fbd38d;
         }
 
         .status-approved {
-            background: #2ecc71;
-            box-shadow: 0 0.2rem 0.5rem rgba(46, 204, 113, 0.2);
+            background: #e6fffa;
+            /* Pastel Green */
+            color: #2c7a7b;
+            border: 1px solid #b2f5ea;
         }
 
         .status-rejected {
-            background: #e74c3c;
-            box-shadow: 0 0.2rem 0.5rem rgba(231, 76, 60, 0.2);
+            background: #fff5f5;
+            /* Pastel Red */
+            color: #c53030;
+            border: 1px solid #fed7d7;
+        }
+
+        /* Action Buttons Polish */
+        .admin-table .btn {
+            border-radius: 50%;
+            /* Circle for icons */
+            width: 3.5rem;
+            height: 3.5rem;
+            padding: 0;
+            /* Centering icon */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin: 0 0.3rem;
+        }
+
+        .admin-table .btn i {
+            font-size: 1.5rem;
+            margin: 0;
+            /* Remove default margin if any */
+        }
+
+        .admin-table .btn:hover {
+            transform: scale(1.15) translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* View Button (Text based) */
+        .admin-table a.btn {
+            border-radius: 5rem;
+            width: auto;
+            height: auto;
+            padding: 0.6rem 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: #3182ce;
+            /* Blue for info/view */
+            color: white;
+            text-decoration: none;
+        }
+
+        .admin-table a.btn:hover {
+            background: #2b6cb0;
         }
 
         @media (max-width: 768px) {
@@ -272,39 +331,23 @@
 
     <!-- header section starts  -->
     <header class="header">
-        <a href="../../home.html" class="logo-1"> <img src="../../image/logo.png" alt="agrimart"> </a>
+        <a href="../admin/adminindex.html" class="logo-1"> <img src="../../image/logo.png" alt="agrimart"> </a>
 
-        <nav class="navbar">
-            <a href="../../home.html">home</a>
-            <a href="../../shop.html">shop</a>
-            <a href="../../about.html">about</a>
-            <a href="../../contact.html">contact</a>
-        </nav>
+
 
         <div class="icons">
-            <div id="menu-btn" class="fas fa-bars"></div>
-            <div id="search-btn" class="fas fa-search"></div>
-            <div id="cart-btn" class="fas fa-shopping-cart"><span>0</span></div>
+
             <div id="login-btn" class="fas fa-user"></div>
         </div>
 
-        <form action="" class="search-form">
-            <input type="search" placeholder="search here..." id="search-box">
-            <label for="search-box" class="fas fa-search"></label>
-        </form>
 
-        <div class="shopping-cart">
-            <div id="cart-items-container"></div>
-            <h3 class="total"> total : <span id="cart-total">Rs.0</span> </h3>
-            <a href="#" class="btn">checkout cart</a>
-        </div>
 
         <form action="" class="login-form">
             <h3>login form</h3>
             <input type="email" placeholder="enter your email" class="box">
             <input type="password" placeholder="enter your password" class="box">
             <input type="submit" value="login now" class="btn">
-            <p>don't have an account? <a href="#">create one</a></p>
+            <p>don't have an account? <a href="../signup.html">create one</a></p>
         </form>
     </header>
     <!-- header section ends -->
@@ -334,14 +377,16 @@
                         <p>Total Products</p>
                     </div>
                     <div class="stat-card">
-                        <h3>12</h3>
-                        <p>Pending Review</p>
+                        <h3>Rs. 12,500</h3>
+                        <p>Total Sales</p>
                     </div>
                     <div class="stat-card">
                         <h3>85</h3>
                         <p>Total Orders</p>
                     </div>
                 </div>
+
+
             </div>
 
             <!-- Product Regulation Section -->
@@ -391,19 +436,7 @@
                                         onclick="updateStatus('2', 'rejected')"><i class="fas fa-times"></i></button>
                                 </td>
                             </tr>
-                            <tr>
-                                <td><img src="../../image/product-3.jpg" alt=""></td>
-                                <td>Organic Meat</td>
-                                <td>Hari Bahadur</td>
-                                <td>Rs.800 / Kg</td>
-                                <td>Meat</td>
-                                <td><span class="status-badge status-rejected" id="status-3">Rejected</span></td>
-                                <td>
-                                    <button class="btn"
-                                        style="padding: 0.5rem 1rem; font-size: 1.2rem; background: #2ecc71;"
-                                        onclick="updateStatus('3', 'approved')"><i class="fas fa-check"></i></button>
-                                </td>
-                            </tr>
+
                         </tbody>
                     </table>
                 </div>
@@ -455,44 +488,13 @@
     </section>
     <!-- dashboard section ends -->
 
-    <!-- footer section starts  -->
-    <section class="footer">
-        <div class="box-container">
-            <div class="box">
-                <h3>quick links</h3>
-                <a href="../../home.html"> <i class="fas fa-arrow-right"></i> home</a>
-                <a href="../../shop.html"> <i class="fas fa-arrow-right"></i> shop</a>
-                <a href="../../about.html"> <i class="fas fa-arrow-right"></i> about</a>
-                <a href="../../contact.html"> <i class="fas fa-arrow-right"></i> contact</a>
-            </div>
-            <div class="box">
-                <h3>extra links</h3>
-                <a href="#"> <i class="fas fa-arrow-right"></i> my order </a>
-                <a href="#"> <i class="fas fa-arrow-right"></i> my account </a>
-                <a href="#"> <i class="fas fa-arrow-right"></i> terms or use </a>
-            </div>
-            <div class="box">
-                <h3>Follow Us</h3>
-                <a href="#"> <i class="fab fa-facebook-f"></i> facebook </a>
-                <a href="#"> <i class="fab fa-twitter"></i> twitter </a>
-                <a href="#"> <i class="fab fa-instagram"></i> instagram </a>
-            </div>
-            <div class="box">
-                <h3>Suggestion</h3>
-                <p>We value your feedback. Please let us know how we can improve.</p>
-                <form action="">
-                    <input type="email" placeholder="enter your email" class="email">
-                    <input type="submit" value="send" class="btn">
-                </form>
-            </div>
-        </div>
-    </section>
 
-    <section class="credit">© copyright of <a href="../../home.html">Agrimart </a> | all rights reserved!</section>
-    <!-- footer section ends -->
 
     <!-- Custom Script for Dashboard Tabs & Logic -->
     <script>
+        // Chart.js Configuration
+
+
         function showSection(sectionId) {
             // Hide all sections
             document.querySelectorAll('.section-content').forEach(section => {

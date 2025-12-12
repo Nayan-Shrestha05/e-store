@@ -13,6 +13,9 @@
     <!-- custom css file link  -->
     <link rel="stylesheet" href="../../css/style.css">
 
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
         /* Dashboard Specific Styles */
         /* Dashboard Specific Styles */
@@ -167,6 +170,16 @@
             font-weight: 500;
         }
 
+        /* White Box for Graph */
+        .white-box {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
         /* Forms */
         .admin-form {
             max-width: 60rem;
@@ -283,25 +296,49 @@
             background-color: #fcfcfc;
         }
 
+        /* Status Badges */
         .status-badge {
-            padding: 0.6rem 1.2rem;
-            border-radius: 2rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 5rem;
             font-size: 1.3rem;
-            color: #fff;
-            font-weight: 500;
+            font-weight: 700;
             display: inline-block;
-            min-width: 8rem;
+            min-width: 10rem;
             text-align: center;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
         }
 
         .status-pending {
-            background: #f39c12;
-            box-shadow: 0 0.2rem 0.5rem rgba(243, 156, 18, 0.2);
+            background: #fff8e1;
+            color: #b7791f;
+            border: 1px solid #fbd38d;
         }
 
         .status-completed {
-            background: #2ecc71;
-            box-shadow: 0 0.2rem 0.5rem rgba(46, 204, 113, 0.2);
+            background: #e6fffa;
+            color: #2c7a7b;
+            border: 1px solid #b2f5ea;
+        }
+
+        /* Action Buttons Polish */
+        .orders-table .btn {
+            border-radius: 5rem;
+            padding: 0.6rem 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: #3182ce;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+
+        .orders-table .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: #2b6cb0;
         }
 
         @media (max-width: 768px) {
@@ -334,7 +371,7 @@
         </nav>
 
         <div class="icons">
-            <div id="menu-btn" class="fas fa-bars"></div>
+
             <div id="login-btn" class="fas fa-user"></div>
         </div>
 
@@ -343,7 +380,7 @@
             <input type="email" placeholder="enter your email" class="box">
             <input type="password" placeholder="enter your password" class="box">
             <input type="submit" value="login now" class="btn">
-            <p>don't have an account? <a href="#">create one</a></p>
+            <p>don't have an account? <a href="../signup.html">create one</a></p>
         </form>
     </header>
     <!-- header section ends -->
@@ -370,7 +407,7 @@
                 <div class="stats-container">
                     <div class="stat-card">
                         <h3>Rs.15,000</h3>
-                        <p>Total Revenue</p>
+                        <p>Total Sales</p>
                     </div>
                     <div class="stat-card">
                         <h3>45</h3>
@@ -381,6 +418,8 @@
                         <p>Products Sold</p>
                     </div>
                 </div>
+
+
             </div>
 
             <!-- Products Section -->
@@ -413,6 +452,7 @@
                     <h3>Product Details</h3>
                     <input type="text" placeholder="Product Name" class="box">
                     <input type="number" placeholder="Price" class="box" min="0">
+                    <input type="number" placeholder="Available Goods" class="box" min="1">
                     <select class="box">
                         <option value="kg">Kg</option>
                         <option value="dozen">Dozen</option>
@@ -474,6 +514,9 @@
 
     <!-- Custom Script for Dashboard Tabs -->
     <script>
+        // Chart.js Configuration
+
+
         function showSection(sectionId) {
             // Hide all sections
             document.querySelectorAll('.section-content').forEach(section => {
